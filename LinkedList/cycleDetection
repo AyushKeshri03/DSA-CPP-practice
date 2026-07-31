@@ -1,0 +1,35 @@
+#include <iostream>
+
+// Definition for a singly-linked list node
+struct ListNode {
+    int val;
+    ListNode* next;
+    ListNode(int x) : val(x), next(nullptr) {}
+};
+
+class Solution {
+public:
+    bool hasCycle(ListNode* head) {
+        // Handle empty list or single node without a loop
+        if (head == nullptr || head->next == nullptr) {
+            return false;
+        }
+
+        ListNode* slow = head;
+        ListNode* fast = head;
+
+        // Traverse the list safely checking the fast pointer boundaries
+        while (fast != nullptr && fast->next != nullptr) {
+            slow = slow->next;          // Move 1 step
+            fast = fast->next->next;    // Move 2 steps
+
+            // If they point to the exact same node memory, a cycle exists
+            if (slow == fast) {
+                return true; 
+            }
+        }
+
+        // Fast pointer reached the end of the list
+        return false;
+    }
+};
